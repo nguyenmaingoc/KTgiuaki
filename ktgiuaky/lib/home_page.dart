@@ -1,65 +1,32 @@
 import 'package:flutter/material.dart';
-import 'app_drawer.dart';
+import 'app_drawer.dart'; // Vẫn import AppDrawer
 
+// BƯỚC 1: Chuyển đổi thành StatefulWidget
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
-
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  bool showMenu = true;
-  Widget? currentPage;
+  Widget currentPage = const Center(child: Text("Hãy mở menu để chọn bài tập", style: TextStyle(fontSize: 18)));
 
-  @override
-  void initState() {
-    super.initState();
-    currentPage = const Center(
-      child: Text("Hãy mở menu để chọn bài tập"),
-    );
-  }
-
+  // Hàm nhận lệnh từ AppDrawer
   void selectPage(Widget page) {
     setState(() {
-      currentPage = page;
+      currentPage = page; // Cập nhật trạng thái
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Danh sách bài tập"),
-        leading: IconButton(
-          icon: const Icon(Icons.menu),
-          onPressed: () {
-            setState(() {
-              showMenu = !showMenu;
-            });
-          },
-        ),
-      ),
-      body: Row(
-        children: [
-          // MENU TRÁI
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 300),
-            width: showMenu ? 260 : 0,
-            child: showMenu
-                ? AppDrawer(onSelectPage: selectPage)
-                : null,
-          ),
-
-          // NỘI DUNG PHẢI
-          Expanded(
-            child: Container(
-              color: Colors.grey.shade200,
-              child: currentPage,
-            ),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: const Text("Danh sách bài tập")),
+      
+      // 2. Truyền hàm selectPage xuống AppDrawer
+      drawer: AppDrawer(onSelectPage: selectPage), 
+      
+      body: currentPage, // 3. Hiển thị nội dung đã cập nhật
     );
   }
 }

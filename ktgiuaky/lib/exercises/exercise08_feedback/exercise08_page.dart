@@ -13,7 +13,7 @@ class _FeedbackScreenState extends State<Exercise08Page> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _contentController = TextEditingController();
 
-  int _rating = 4; // mặc định giống hình mẫu
+  int _rating = 4; 
 
   @override
   Widget build(BuildContext context) {

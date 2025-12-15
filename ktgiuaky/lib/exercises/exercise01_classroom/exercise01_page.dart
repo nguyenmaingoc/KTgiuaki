@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dart:math';
 
 class Exercise01Page extends StatelessWidget {
   const Exercise01Page({super.key});
@@ -8,7 +7,7 @@ class Exercise01Page extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Bài tập 1- Classroom"),
+        title: const Text("Bài tập 1 - Classroom"),
         centerTitle: true,
         backgroundColor: Colors.tealAccent,
       ),
@@ -31,6 +30,7 @@ class Exercise01Page extends StatelessWidget {
       itemBuilder: (context, index) {
         final item = classes[index];
         return _itemCard(
+          index,
           item["title"],
           item["teacher"],
           item["students"].toString(),
@@ -39,27 +39,33 @@ class Exercise01Page extends StatelessWidget {
     );
   }
 
-  Widget _itemCard(String title, String instructor, String students) {
-    final random = Random();
-    final List<String> banners = [
-      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f",
-      "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
-      "https://images.unsplash.com/photo-1507842217343-583bb7270b66",
-      "https://images.unsplash.com/photo-1584697964154-3f63c6f8c54d",
-      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b",
-    ];
+  /// 🎨 Danh sách màu KHÔNG TRÙNG
+  final List<List<Color>> gradients = const [
+    [Color(0xFF36D1DC), Color(0xFF5B86E5)],
+    [Color(0xFFFF9A9E), Color(0xFFFAD0C4)],
+    [Color(0xFFA18CD1), Color(0xFFFBC2EB)],
+    [Color(0xFF84FAB0), Color(0xFF8FD3F4)],
+    [Color(0xFFFBC8D4), Color(0xFF9795F0)],
+    [Color(0xFFFFD3A5), Color(0xFFFD6585)],
+  ];
 
-    final banner = banners[random.nextInt(banners.length)];
+  Widget _itemCard(
+    int index,
+    String title,
+    String instructor,
+    String students,
+  ) {
+    final colors = gradients[index % gradients.length];
 
     return Container(
       height: 120,
-      padding: const EdgeInsets.all(10),
-      margin: const EdgeInsets.only(left: 10, right: 10, bottom: 12),
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        image: DecorationImage(
-          image: NetworkImage(banner),
-          fit: BoxFit.cover,
+        borderRadius: BorderRadius.circular(16),
+        gradient: LinearGradient(
+          colors: colors,
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
         boxShadow: [
           BoxShadow(
@@ -71,46 +77,45 @@ class Exercise01Page extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.75),
-                borderRadius: const BorderRadius.only(
-                  bottomLeft: Radius.circular(14),
-                  bottomRight: Radius.circular(14),
-                ),
-              ),
-              child: Row(
+          // Nội dung
+          Positioned.fill(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Text info
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(title,
-                            style: const TextStyle(
-                                fontWeight: FontWeight.bold, fontSize: 18)),
-                        Text("Instructor: $instructor"),
-                        const SizedBox(height: 4),
-                        Text("$students students"),
-                      ],
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
                     ),
                   ),
-
-                  // More button
-                  IconButton(
-                    icon: const Icon(Icons.more_horiz),
-                    onPressed: () {
-                      print("More clicked");
-                    },
+                  const SizedBox(height: 6),
+                  Text(
+                    "Instructor: $instructor",
+                    style: const TextStyle(color: Colors.black),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    "$students students",
+                    style: const TextStyle(color: Colors.black),
                   ),
                 ],
               ),
+            ),
+          ),
+
+          // Nút more
+          Positioned(
+            top: 4,
+            right: 4,
+            child: IconButton(
+              icon: const Icon(Icons.more_horiz, color: Colors.white),
+              onPressed: () {
+                debugPrint("More clicked");
+              },
             ),
           ),
         ],
